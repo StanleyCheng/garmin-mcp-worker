@@ -35,6 +35,9 @@ const MCP_TOOLS = [
           type: "integer",
           description: "Number of recent activities to fetch (1-20, default 5).",
         },
+        start:{
+          type:"integer",
+          description:"Offsetintoactivityhistoryforpagination(default0).",
       },
     },
   },
@@ -690,10 +693,11 @@ async function getGarminHealth(dateInput, env, { debug = false } = {}) {
 /**
  * Fetch recent Garmin activities.
  */
-async function getGarminActivities(limitInput, env) {
+async function getGarminActivities(limitInput, startInput,env) {
   const limit = Math.min(Math.max(Number(limitInput) || 5, 1), 20);
+  const  start=Math.max(Math.trunc(Number(startInput))||0,0);
   const raw = await fetchGarmin(
-    `/activitylist-service/activities/search/activities?start=0&limit=${limit}`,
+    `/activitylist-service/activities/search/activities?start=${start}&limit=${limit}`,
     env
   );
 
@@ -747,7 +751,7 @@ async function handleMcpPost(request, env) {
       if (toolName === "get_garmin_health") {
         data = await getGarminHealth(args.date, env);
       } else if (toolName === "get_garmin_activities") {
-        data = await getGarminActivities(args.limit, env);
+        data = await getGarminActivities(args.limit, args.start,env);
       } else {
         return jsonRpcError(id, -32601, `Unknown tool: ${toolName}`);
       }
