@@ -35,9 +35,10 @@ const MCP_TOOLS = [
           type: "integer",
           description: "Number of recent activities to fetch (1-20, default 5).",
         },
-        start:{
-          type:"integer",
-          description:"Offsetintoactivityhistoryforpagination(default0).",
+        start: {
+          type: "integer",
+          description: "Offset into activity history for pagination (default 0).",
+        },
       },
     },
   },
