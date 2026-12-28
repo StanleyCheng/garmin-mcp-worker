@@ -521,7 +521,7 @@ async function fetchGarmin(path, env) {
     }
     return { __upstreamError: true, status: resp.status, detail };
   }
-  return resp.json();
+  const text = await resp.text(); if (!text.trim()) return { __upstreamError: true, status: resp.status, detail: "empty response" }; try { return JSON.parse(text); } catch { return { __upstreamError: true, status: resp.status, detail: text.slice(0, 200) }; }
 }
 
 /**
